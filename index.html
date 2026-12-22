@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tra Cứu Điểm Kiểm Tra - Trường THPT Phan Bội Châu</title>
+  <title>Tra Cứu Điểm - Trường THPT Phan Bội Châu</title>
   <style>
     :root {
       --gold: #c69c39;
@@ -603,7 +603,7 @@
 <body>
   <main class="card">
     <div class="banner-wrap">
-      <img src="banner.png" alt="Trường THPT Phan Bội Châu - Phan Thiết - Tra cứu điểm kiểm tra năm học 2026-2027">
+      <img src="banner.png" alt="Trường THPT Phan Bội Châu - Phan Thiết - Tra cứu điểm năm học 2026-2027">
     </div>
 
     <!-- THÔNG BÁO TRẠNG THÁI -->
@@ -684,7 +684,7 @@
 
         <div class="form-group">
           <label class="form-label" for="actGmail">4. Nhập địa chỉ Gmail nhận mật khẩu:</label>
-          <input id="actGmail" type="email" class="form-control" placeholder="Ví dụ: tenhocsinh@gmail.com" autocomplete="email" required>
+          <input id="actGmail" type="email" class="form-control" placeholder="Ví dụ: tenhocsinh@gmail.com hoặc @pbcbt.edu.vn" autocomplete="email" required>
         </div>
 
         <button type="submit" id="btnSendPassword" class="btn-primary">Gửi Mật Khẩu Về Gmail</button>
@@ -805,15 +805,15 @@
        * ===================================================================== */
       const APP_CONFIG = {
         // 1. Dán URL Firebase Realtime Database của trường (không có dấu / ở cuối)
-        FIREBASE_DB_URL: "https://tracuudiem-7aa41-default-rtdb.asia-southeast1.firebasedatabase.app",
+        FIREBASE_DB_URL: "https://YOUR_PROJECT_ID-default-rtdb.asia-southeast1.firebasedatabase.app",
         // 2. Dán URL Web App của Google Apps Script (gas_mail_service/Code.gs)
-        MAIL_API_URL: "https://script.google.com/macros/s/AKfycbzalM-kLuhfPRcjfvD9cC7mz-ZrUrOgta8s_pZFcavsPao-UBLyhchfml7A_i0vXGQ2/exec",
+        MAIL_API_URL: "https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec",
         // 3. Dán link chia sẻ 3 thư mục Google Drive chứa phiếu bài làm của 3 khối
         //    (Thiết lập quyền chia sẻ: "Bất kỳ ai có đường liên kết -> Người xem")
         DRIVE_SHEET_LINKS: {
-          KHOI10: "https://drive.google.com/drive/folders/106uL45bPhGE1aNd54ssPA236E7pyexIf?usp=sharing",
-          KHOI11: "https://drive.google.com/drive/folders/160jkA_XmAavqLIQR0cRqxHY0bhtEXws8?usp=sharing",
-          KHOI12: "https://drive.google.com/drive/folders/1Bjfdm-2qc6sW6mseEuop9yHzrMr1Om6U?usp=sharing"
+          KHOI10: "https://drive.google.com/drive/folders/LINK_THU_MUC_KHOI_10",
+          KHOI11: "https://drive.google.com/drive/folders/LINK_THU_MUC_KHOI_11",
+          KHOI12: "https://drive.google.com/drive/folders/LINK_THU_MUC_KHOI_12"
         }
       };
 
@@ -1005,7 +1005,7 @@
 
           const tr = document.createElement("tr");
           const tdName = document.createElement("td");
-          tdName.textContent = subj.label + " (" + subj.key + ")";
+          tdName.textContent = subj.label;
           const tdScore = document.createElement("td");
           const span = document.createElement("span");
           span.className = "score-pill " + pillClass;
@@ -1180,8 +1180,8 @@
           actDob.focus();
           return;
         }
-        if (!/^[^\s@]+@gmail\.com$/i.test(gmail)) {
-          showAlert("error", "Vui lòng nhập đúng địa chỉ Gmail có đuôi @gmail.com.");
+        if (!/^[^\s@]+@(gmail\.com|pbcbt\.edu\.vn)$/i.test(gmail)) {
+          showAlert("error", "Vui lòng nhập đúng địa chỉ email có đuôi @gmail.com hoặc @pbcbt.edu.vn.");
           actGmail.focus();
           return;
         }
