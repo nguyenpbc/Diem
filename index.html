@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tra Cứu Điểm Kiểm Tra - Trường THPT Phan Bội Châu</title>
+  <style>
+    :root {
+      --gold: #c69c39;
+      --gold-hover: #b1882a;
+      --gold-soft: #fdf8eb;
+      --gold-border: #ead7a1;
+      --blue: #0077cc;
+      --blue-hover: #005fa3;
+      --text-main: #22262a;
+      --text-muted: #6b7280;
+      --border: #d1d5db;
+      --bg-page: #f2f4f8;
+      --card-bg: #ffffff;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #b91c1c;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #065f46;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px 14px 36px;
+      line-height: 1.5;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-bg);
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+      padding: 22px 24px 26px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .banner-wrap {
+      width: 100%;
+      margin-bottom: 22px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(181, 134, 37, 0.22);
+    }
+
+    .banner-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #8f6a16;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #2b2f36;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      font-size: 15px;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(198, 156, 57, 0.18);
+    }
+
+    .form-control::placeholder {
+      color: #9ca3af;
+    }
+
+    select.form-control {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .form-control {
+      padding-right: 46px;
+    }
+
+    .toggle-pw-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .toggle-pw-btn:hover {
+      background: #f3f4f6;
+      color: #111827;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 46px;
+      margin-top: 6px;
+      border: none;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #cca340 0%, #be922e 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 3px 10px rgba(190, 146, 46, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(0.95);
+      box-shadow: 0 4px 14px rgba(190, 146, 46, 0.36);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.68;
+      cursor: not-allowed;
+    }
+
+    .btn-drive {
+      height: 46px;
+      padding: 0 16px;
+      border: 1.5px solid #0284c7;
+      border-radius: var(--radius);
+      background: #f0f9ff;
+      color: #0369a1;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-drive:hover {
+      background: #e0f2fe;
+      border-color: #0369a1;
+      color: #075985;
+    }
+
+    .btn-secondary {
+      height: 40px;
+      padding: 0 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: #ffffff;
+      color: #374151;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: #f9fafb;
+      border-color: #9ca3af;
+    }
+
+    .link-center {
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .link-btn:hover {
+      color: var(--blue-hover);
+      background: #eff6ff;
+      text-decoration: underline;
+    }
+
+    .alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      font-size: 13.8px;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Result panel */
+    .student-info-box {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .student-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: #7c580e;
+      margin-bottom: 8px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 14px;
+      font-size: 13.5px;
+    }
+
+    .info-item span {
+      color: var(--text-muted);
+    }
+
+    .info-item strong {
+      color: #111827;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .summary-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .summary-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .summary-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .score-table-wrap {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    table.score-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    table.score-table th {
+      background: #f8f5ec;
+      color: #6b4e11;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    table.score-table th:last-child,
+    table.score-table td:last-child {
+      text-align: right;
+    }
+
+    table.score-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    table.score-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.score-table tr:nth-child(even) td {
+      background: #fcfcfd;
+    }
+
+    .score-pill {
+      display: inline-block;
+      min-width: 54px;
+      text-align: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .score-excellent { background: #dcfce7; color: #166534; }
+    .score-good { background: #dbeafe; color: #1e40af; }
+    .score-mid { background: #fef3c7; color: #92400e; }
+    .score-low { background: #fee2e2; color: #991b1b; }
+    .score-empty { background: #f3f4f6; color: #6b7280; font-weight: 500; font-size: 12.5px; }
+
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .result-actions .btn-primary,
+    .result-actions .btn-drive {
+      flex: 1;
+      margin-top: 0;
+      min-width: 190px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 470px;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-head {
+      background: linear-gradient(135deg, #d4a843, #b58625);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head.head-drive {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+    }
+
+    .modal-head h3 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.22);
+      border: none;
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 18px;
+      font-size: 14px;
+      color: #1f2937;
+    }
+
+    .drive-folder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .drive-folder-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 13.5px;
+    }
+
+    .drive-folder-item.active-grade {
+      border-color: #0284c7;
+      background: #f0f9ff;
+      color: #0c4a6e;
+      font-weight: 700;
+    }
+
+    .drive-badge {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #0284c7;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .demo-box {
+      margin-top: 20px;
+      padding: 12px 14px;
+      background: #f0f9ff;
+      border: 1px dashed #7dd3fc;
+      border-radius: 10px;
+      font-size: 12.8px;
+      color: #0c4a6e;
+    }
+
+    .demo-box-header {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .demo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .demo-chip {
+      border: 1px solid #bae6fd;
+      background: #ffffff;
+      color: #0369a1;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .demo-chip:hover {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+    }
+
+    .pw-code-box {
+      background: #fef9ec;
+      border: 2px dashed #c69c39;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .pw-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: #111827;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 16px 16px 20px;
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="banner-wrap">
+      <img src="banner.png" alt="Trường THPT Phan Bội Châu - Phan Thiết - Tra cứu điểm kiểm tra năm học 2026-2027">
+    </div>
+
+    <!-- THÔNG BÁO TRẠNG THÁI -->
+    <div id="alertBox" class="alert" role="alert"></div>
+
+    <!-- MÀN HÌNH 1: ĐĂNG NHẬP TRA CỨU ĐIỂM -->
+    <section id="viewLogin">
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loginKhoi">1. Chọn Khối:</label>
+          <select id="loginKhoi" class="form-control">
+            <option value="KHOI10">Khối 10</option>
+            <option value="KHOI11">Khối 11</option>
+            <option value="KHOI12">Khối 12</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginSbd">2. Nhập Số báo danh (SBD):</label>
+          <input id="loginSbd" type="text" class="form-control" placeholder="Ví dụ: 120001" autocomplete="username" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginDob">3. Nhập ngày sinh (DD/MM/YYYY):</label>
+          <input id="loginDob" type="text" class="form-control" placeholder="Ví dụ: 01/01/2008" inputmode="numeric" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">4. Nhập Mật khẩu:</label>
+          <div class="password-wrap">
+            <input id="loginPassword" type="password" class="form-control" placeholder="Nhập mật khẩu của bạn" autocomplete="current-password" required>
+            <button type="button" id="togglePwBtn" class="toggle-pw-btn" aria-label="Hiện hoặc ẩn mật khẩu" title="Hiện/Ẩn mật khẩu">
+              <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="btnLookup" class="btn-primary">Xem Kết Quả</button>
+      </form>
+
+      <div class="link-center">
+        <button type="button" id="btnGoActivate" class="link-btn">
+          <span>🔑</span>
+          <span>Kích hoạt lần đầu hoặc Quên mật khẩu?</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 2: KÍCH HOẠT / CẤP LẠI MẬT KHẨU QUA GMAIL -->
+    <section id="viewActivate" class="hidden">
+      <div class="section-title">🔑 Lấy mật khẩu ngẫu nhiên qua Gmail</div>
+      <p class="section-desc">
+        Nhập đúng Khối, Số báo danh, Ngày sinh và địa chỉ Gmail của em. Hệ thống sẽ tạo mật khẩu ngẫu nhiên và gửi về hộp thư Gmail.
+      </p>
+
+      <form id="activateForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="actKhoi">1. Chọn Khối:</label>
+          <select id="actKhoi" class="form-control">
+            <option value="KHOI10">Khối 10</option>
+            <option value="KHOI11">Khối 11</option>
+            <option value="KHOI12">Khối 12</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="actSbd">2. Nhập Số báo danh (SBD):</label>
+          <input id="actSbd" type="text" class="form-control" placeholder="Ví dụ: 120001" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="actDob">3. Nhập ngày sinh (DD/MM/YYYY):</label>
+          <input id="actDob" type="text" class="form-control" placeholder="Ví dụ: 01/01/2008" inputmode="numeric" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="actGmail">4. Nhập địa chỉ Gmail nhận mật khẩu:</label>
+          <input id="actGmail" type="email" class="form-control" placeholder="Ví dụ: tenhocsinh@gmail.com" autocomplete="email" required>
+        </div>
+
+        <button type="submit" id="btnSendPassword" class="btn-primary">Gửi Mật Khẩu Về Gmail</button>
+      </form>
+
+      <div class="link-center">
+        <button type="button" id="btnBackLogin" class="link-btn">← Quay lại màn hình tra cứu điểm</button>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 3: KẾT QUẢ ĐIỂM KIỂM TRA -->
+    <section id="viewResult" class="hidden">
+      <div class="student-info-box">
+        <div class="student-name" id="resHoTen">-</div>
+        <div class="info-grid">
+          <div class="info-item"><span>Khối / Lớp: </span><strong id="resKhoiLop">-</strong></div>
+          <div class="info-item"><span>Số báo danh: </span><strong id="resSbd">-</strong></div>
+          <div class="info-item"><span>Ngày sinh: </span><strong id="resDob">-</strong></div>
+          <div class="info-item"><span>Mã học sinh: </span><strong id="resMaHs">-</strong></div>
+        </div>
+      </div>
+
+      <div class="summary-strip">
+        <div class="summary-card">
+          <div class="summary-label">Môn đã có điểm</div>
+          <div class="summary-value" id="resSubjectCount">0 / 10</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Điểm TB các môn đã nhập</div>
+          <div class="summary-value" id="resAvgScore">-</div>
+        </div>
+      </div>
+
+      <div class="score-table-wrap">
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th>Môn kiểm tra</th>
+              <th>Điểm số</th>
+            </tr>
+          </thead>
+          <tbody id="scoreTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" id="btnViewSheet" class="btn-drive">📂 Xem phiếu bài làm</button>
+        <button type="button" id="btnLookupAgain" class="btn-primary">Tra cứu khác</button>
+      </div>
+    </section>
+
+    <!-- KHỐI HỖ TRỢ CHẠY THỬ (TỰ ĐỘNG ẨN KHI ĐÃ ĐIỀN CẤU HÌNH FIREBASE THẬT) -->
+    <div id="demoHelper" class="demo-box hidden">
+      <div class="demo-box-header">
+        <span>🧪 Chế độ chạy thử (Demo trên dữ liệu mẫu từ DATA.xlsx)</span>
+      </div>
+      <div>
+        Chưa điền link Firebase thật — thầy/cô có thể bấm chọn nhanh 1 học sinh bên dưới để thử luồng <strong>Lấy mật khẩu Gmail → Xem điểm → Mở thư mục phiếu bài làm theo Khối</strong>:
+      </div>
+      <div class="demo-chips" id="demoChips"></div>
+    </div>
+  </main>
+
+  <footer class="footer-note">
+    Hệ thống Tra cứu điểm kiểm tra — Trường THPT Phan Bội Châu - Phan Thiết
+  </footer>
+
+  <!-- MODAL MÔ PHỎNG HỘP THƯ GMAIL (CHỈ HIỆN Ở CHẾ ĐỘ DEMO) -->
+  <div id="demoMailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="demoMailTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="demoMailTitle">📩 Hộp thư Gmail (Mô phỏng Demo)</h3>
+        <button type="button" id="btnCloseModal" class="modal-close" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:12.5px; color:#6b7280; margin-bottom:8px;">
+          Đến: <strong id="modalToEmail"></strong>
+        </p>
+        <p>Chào em <strong id="modalStudentName"></strong> (<span id="modalStudentMeta"></span>),</p>
+        <p style="margin-top:6px;">Mật khẩu ngẫu nhiên tra cứu điểm của em là:</p>
+        <div class="pw-code-box">
+          <div class="pw-code" id="modalPasswordCode">------</div>
+        </div>
+        <p style="font-size:12.5px; color:#4b5563; margin-bottom:14px;">
+          Khi triển khai thật với Firebase + Apps Script, email này sẽ được gửi trực tiếp tới hộp thư Gmail của học sinh.
+        </p>
+        <button type="button" id="btnAutoFillLogin" class="btn-primary">Tự điền vào màn hình đăng nhập</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL THÔNG BÁO LIÊN KẾT GOOGLE DRIVE (HIỆN KHI CHƯA DÁN LINK THƯ MỤC THẬT) -->
+  <div id="driveLinkModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="driveLinkTitle">
+    <div class="modal-card">
+      <div class="modal-head head-drive">
+        <h3 id="driveLinkTitle">📂 Liên kết Google Drive — Phiếu bài làm</h3>
+        <button type="button" id="btnCloseDriveModal" class="modal-close" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Hệ thống đã tự nhận diện đúng khối của học sinh <strong id="driveStudentName">-</strong> (<strong id="driveStudentGrade">-</strong>):
+        </p>
+        <div class="drive-folder-list" id="driveFolderList"></div>
+        <p style="font-size:12.8px; color:#4b5563; margin-bottom:14px;">
+          Khi thầy/cô dán 3 đường dẫn thư mục Google Drive thật vào mục <code>DRIVE_SHEET_LINKS</code> trong tệp <code>index.html</code>, bấm nút <strong>Xem phiếu bài làm</strong> sẽ mở thẳng thư mục đúng khối của học sinh trong tab mới.
+        </p>
+        <button type="button" id="btnCloseDriveFooter" class="btn-secondary" style="width:100%;">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+       * CẤU HÌNH KẾT NỐI FIREBASE, GMAIL & LINK GOOGLE DRIVE PHIẾU BÀI LÀM
+       * ===================================================================== */
+      const APP_CONFIG = {
+        // 1. Dán URL Firebase Realtime Database của trường (không có dấu / ở cuối)
+        FIREBASE_DB_URL: "https://tracuudiem-7aa41-default-rtdb.asia-southeast1.firebasedatabase.app",
+        // 2. Dán URL Web App của Google Apps Script (gas_mail_service/Code.gs)
+        MAIL_API_URL: "https://script.google.com/macros/s/AKfycbzalM-kLuhfPRcjfvD9cC7mz-ZrUrOgta8s_pZFcavsPao-UBLyhchfml7A_i0vXGQ2/exec",
+        // 3. Dán link chia sẻ 3 thư mục Google Drive chứa phiếu bài làm của 3 khối
+        //    (Thiết lập quyền chia sẻ: "Bất kỳ ai có đường liên kết -> Người xem")
+        DRIVE_SHEET_LINKS: {
+          KHOI10: "https://drive.google.com/drive/folders/106uL45bPhGE1aNd54ssPA236E7pyexIf?usp=sharing",
+          KHOI11: "https://drive.google.com/drive/folders/160jkA_XmAavqLIQR0cRqxHY0bhtEXws8?usp=sharing",
+          KHOI12: "https://drive.google.com/drive/folders/1Bjfdm-2qc6sW6mseEuop9yHzrMr1Om6U?usp=sharing"
+        }
+      };
+
+      const SUBJECT_ORDER = [
+        { key: "TOÁN", label: "Toán học" },
+        { key: "ANH", label: "Tiếng Anh" },
+        { key: "TIN", label: "Tin học" },
+        { key: "LÝ", label: "Vật lý" },
+        { key: "HÓA", label: "Hóa học" },
+        { key: "SINH", label: "Sinh học" },
+        { key: "SỬ", label: "Lịch sử" },
+        { key: "ĐỊA", label: "Địa lý" },
+        { key: "GDKTPL", label: "GDKT & Pháp luật" },
+        { key: "CN", label: "Công nghệ" }
+      ];
+
+      const IS_DEMO_MODE =
+        APP_CONFIG.FIREBASE_DB_URL.indexOf("YOUR_PROJECT_ID") !== -1 ||
+        APP_CONFIG.MAIL_API_URL.indexOf("YOUR_DEPLOY_ID") !== -1;
+
+      const DEMO_STUDENTS = {
+        "KHOI10|010101": {
+          khoi: "KHOI10", sbd: "010101", hoTen: "Mai Kiều Anh", lop: "10A 1",
+          ngaySinh: "22/12/2011", maHS: "1702728096", gmail: "", lookupToken: "",
+          diem: { "TOÁN": "8.75", "ANH": "9.0", "TIN": "9.5", "LÝ": "8.25", "HÓA": "7.75", "SINH": "", "SỬ": "8.5", "ĐỊA": "", "GDKTPL": "9.0", "CN": "" }
+        },
+        "KHOI10|010102": {
+          khoi: "KHOI10", sbd: "010102", hoTen: "Nguyễn Quốc Anh", lop: "10A 1",
+          ngaySinh: "30/10/2011", maHS: "2105665755", gmail: "", lookupToken: "",
+          diem: { "TOÁN": "7.5", "ANH": "8.0", "TIN": "8.75", "LÝ": "7.25", "HÓA": "6.5", "SINH": "", "SỬ": "7.75", "ĐỊA": "", "GDKTPL": "", "CN": "8.5" }
+        },
+        "KHOI11|110022": {
+          khoi: "KHOI11", sbd: "110022", hoTen: "Lê Thị Vân Anh", lop: "11A 1",
+          ngaySinh: "23/01/2010", maHS: "2507109344", gmail: "", lookupToken: "",
+          diem: { "TOÁN": "9.25", "ANH": "8.5", "TIN": "9.0", "LÝ": "8.75", "HÓA": "8.5", "SINH": "9.0", "SỬ": "", "ĐỊA": "", "GDKTPL": "", "CN": "" }
+        },
+        "KHOI12|120002": {
+          khoi: "KHOI12", sbd: "120002", hoTen: "Mai Nguyễn Châu An", lop: "12A 1",
+          ngaySinh: "21/10/2009", maHS: "2403769791", gmail: "", lookupToken: "",
+          diem: { "TOÁN": "8.5", "ANH": "9.25", "TIN": "", "LÝ": "8.0", "HÓA": "8.25", "SINH": "", "SỬ": "9.0", "ĐỊA": "8.75", "GDKTPL": "", "CN": "" }
+        }
+      };
+      const DEMO_PUBLIC_LOOKUP = {};
+
+      let currentStudent = null;
+
+      // DOM elements
+      const alertBox = document.getElementById("alertBox");
+      const viewLogin = document.getElementById("viewLogin");
+      const viewActivate = document.getElementById("viewActivate");
+      const viewResult = document.getElementById("viewResult");
+
+      const loginForm = document.getElementById("loginForm");
+      const loginKhoi = document.getElementById("loginKhoi");
+      const loginSbd = document.getElementById("loginSbd");
+      const loginDob = document.getElementById("loginDob");
+      const loginPassword = document.getElementById("loginPassword");
+      const btnLookup = document.getElementById("btnLookup");
+      const togglePwBtn = document.getElementById("togglePwBtn");
+      const eyeIcon = document.getElementById("eyeIcon");
+
+      const activateForm = document.getElementById("activateForm");
+      const actKhoi = document.getElementById("actKhoi");
+      const actSbd = document.getElementById("actSbd");
+      const actDob = document.getElementById("actDob");
+      const actGmail = document.getElementById("actGmail");
+      const btnSendPassword = document.getElementById("btnSendPassword");
+
+      const btnViewSheet = document.getElementById("btnViewSheet");
+      const driveLinkModal = document.getElementById("driveLinkModal");
+      const demoHelper = document.getElementById("demoHelper");
+      const demoChips = document.getElementById("demoChips");
+      const demoMailModal = document.getElementById("demoMailModal");
+      let lastDemoIssued = null;
+
+      function showAlert(type, message) {
+        alertBox.className = "alert show " + (type === "success" ? "alert-success" : "alert-error");
+        alertBox.textContent = message;
+      }
+
+      function clearAlert() {
+        alertBox.className = "alert";
+        alertBox.textContent = "";
+      }
+
+      function switchView(target) {
+        clearAlert();
+        viewLogin.classList.add("hidden");
+        viewActivate.classList.add("hidden");
+        viewResult.classList.add("hidden");
+        target.classList.remove("hidden");
+      }
+
+      function setButtonLoading(btn, isLoading, defaultText, loadingText) {
+        btn.disabled = isLoading;
+        if (isLoading) {
+          btn.innerHTML = '<span class="spinner"></span><span>' + loadingText + "</span>";
+        } else {
+          btn.textContent = defaultText;
+        }
+      }
+
+      function normalizeDate(str) {
+        const clean = String(str || "").trim().replace(/[-.]/g, "/");
+        const m = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if (!m) return "";
+        const d = parseInt(m[1], 10);
+        const mo = parseInt(m[2], 10);
+        const y = parseInt(m[3], 10);
+        if (d < 1 || d > 31 || mo < 1 || mo > 12 || y < 1990 || y > 2030) return "";
+        return String(d).padStart(2, "0") + "/" + String(mo).padStart(2, "0") + "/" + String(y);
+      }
+
+      async function sha256Hex(message) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(message);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      }
+
+      function generateRandomPassword(len) {
+        const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+        const arr = new Uint32Array(len);
+        crypto.getRandomValues(arr);
+        let out = "";
+        for (let i = 0; i < len; i++) {
+          out += chars.charAt(arr[i] % chars.length);
+        }
+        return out;
+      }
+
+      function maskEmail(email) {
+        const parts = String(email || "").split("@");
+        if (parts.length !== 2) return "***";
+        const vis = parts[0].length <= 2 ? parts[0].charAt(0) : parts[0].slice(0, 2);
+        return vis + "***@" + parts[1];
+      }
+
+      function formatKhoiLabel(khoi) {
+        return String(khoi || "").replace("KHOI", "Khối ");
+      }
+
+      function renderResult(record) {
+        currentStudent = {
+          khoi: record.khoi || loginKhoi.value,
+          sbd: record.sbd || "",
+          hoTen: record.hoTen || "",
+          lop: record.lop || ""
+        };
+
+        document.getElementById("resHoTen").textContent = record.hoTen || "-";
+        document.getElementById("resKhoiLop").textContent =
+          formatKhoiLabel(currentStudent.khoi) + " - Lớp " + (record.lop || "-");
+        document.getElementById("resSbd").textContent = record.sbd || "-";
+        document.getElementById("resDob").textContent = record.ngaySinh || "-";
+        document.getElementById("resMaHs").textContent = record.maHS || "-";
+
+        // Cập nhật tên nút Xem phiếu bài làm theo đúng Khối của học sinh
+        btnViewSheet.textContent = "📂 Xem phiếu bài làm (" + formatKhoiLabel(currentStudent.khoi) + ")";
+
+        const diem = record.diem || {};
+        const tbody = document.getElementById("scoreTableBody");
+        tbody.innerHTML = "";
+
+        let count = 0;
+        let sum = 0;
+
+        SUBJECT_ORDER.forEach(function (subj) {
+          const rawVal = diem[subj.key];
+          const strVal = rawVal !== undefined && rawVal !== null ? String(rawVal).trim() : "";
+          const numVal = strVal !== "" ? parseFloat(strVal.replace(",", ".")) : NaN;
+
+          let pillClass = "score-empty";
+          let displayVal = "Chưa có";
+
+          if (!isNaN(numVal)) {
+            count += 1;
+            sum += numVal;
+            displayVal = Number.isInteger(numVal) ? numVal.toFixed(1) : String(numVal);
+            if (numVal >= 8.0) pillClass = "score-excellent";
+            else if (numVal >= 6.5) pillClass = "score-good";
+            else if (numVal >= 5.0) pillClass = "score-mid";
+            else pillClass = "score-low";
+          } else if (strVal !== "") {
+            displayVal = strVal;
+            pillClass = "score-good";
+          }
+
+          const tr = document.createElement("tr");
+          const tdName = document.createElement("td");
+          tdName.textContent = subj.label + " (" + subj.key + ")";
+          const tdScore = document.createElement("td");
+          const span = document.createElement("span");
+          span.className = "score-pill " + pillClass;
+          span.textContent = displayVal;
+          tdScore.appendChild(span);
+          tr.appendChild(tdName);
+          tr.appendChild(tdScore);
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById("resSubjectCount").textContent = count + " / " + SUBJECT_ORDER.length;
+        document.getElementById("resAvgScore").textContent = count > 0 ? (sum / count).toFixed(2) : "Chưa có";
+
+        switchView(viewResult);
+      }
+
+      // MỞ THƯ MỤC PHIẾU BÀI LÀM TRÊN GOOGLE DRIVE THEO ĐÚNG KHỐI CỦA HỌC SINH
+      btnViewSheet.addEventListener("click", function () {
+        if (!currentStudent) return;
+        const khoi = currentStudent.khoi;
+        const driveUrl = APP_CONFIG.DRIVE_SHEET_LINKS[khoi] || "";
+        const isConfigured = driveUrl && driveUrl.indexOf("LINK_THU_MUC_KHOI_") === -1;
+
+        if (isConfigured) {
+          window.open(driveUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
+
+        // Nếu chưa dán link Google Drive thật -> mở hộp thoại minh họa cho biết đúng thư mục khối sẽ mở
+        document.getElementById("driveStudentName").textContent = currentStudent.hoTen;
+        document.getElementById("driveStudentGrade").textContent =
+          formatKhoiLabel(khoi) + " - Lớp " + currentStudent.lop;
+
+        const listEl = document.getElementById("driveFolderList");
+        listEl.innerHTML = "";
+        ["KHOI10", "KHOI11", "KHOI12"].forEach(function (k) {
+          const row = document.createElement("div");
+          row.className = "drive-folder-item" + (k === khoi ? " active-grade" : "");
+          const left = document.createElement("span");
+          left.textContent = "📁 Phiếu bài làm " + formatKhoiLabel(k);
+          row.appendChild(left);
+          if (k === khoi) {
+            const badge = document.createElement("span");
+            badge.className = "drive-badge";
+            badge.textContent = "Đang chọn";
+            row.appendChild(badge);
+          }
+          listEl.appendChild(row);
+        });
+        driveLinkModal.classList.remove("hidden");
+      });
+
+      document.getElementById("btnCloseDriveModal").addEventListener("click", function () {
+        driveLinkModal.classList.add("hidden");
+      });
+      document.getElementById("btnCloseDriveFooter").addEventListener("click", function () {
+        driveLinkModal.classList.add("hidden");
+      });
+
+      // Ẩn/hiện mật khẩu
+      togglePwBtn.addEventListener("click", function () {
+        const isPassword = loginPassword.type === "password";
+        loginPassword.type = isPassword ? "text" : "password";
+        eyeIcon.innerHTML = isPassword
+          ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+          : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+      });
+
+      // Chuyển màn hình
+      document.getElementById("btnGoActivate").addEventListener("click", function () {
+        actKhoi.value = loginKhoi.value;
+        actSbd.value = loginSbd.value;
+        actDob.value = loginDob.value;
+        switchView(viewActivate);
+      });
+
+      document.getElementById("btnBackLogin").addEventListener("click", function () {
+        switchView(viewLogin);
+      });
+
+      document.getElementById("btnLookupAgain").addEventListener("click", function () {
+        currentStudent = null;
+        loginPassword.value = "";
+        switchView(viewLogin);
+      });
+
+      // XỬ LÝ TRA CỨU ĐIỂM (TRUY VẤN TRỰC TIẾP FIREBASE THEO SHA-256 TOKEN)
+      loginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        clearAlert();
+
+        const khoi = loginKhoi.value;
+        const sbd = loginSbd.value.trim();
+        const dobNorm = normalizeDate(loginDob.value);
+        const password = loginPassword.value.trim().toUpperCase();
+
+        if (!sbd) {
+          showAlert("error", "Vui lòng nhập Số báo danh (SBD).");
+          loginSbd.focus();
+          return;
+        }
+        if (!dobNorm) {
+          showAlert("error", "Vui lòng nhập đúng Ngày sinh theo định dạng DD/MM/YYYY (ví dụ: 22/12/2011).");
+          loginDob.focus();
+          return;
+        }
+        if (!password) {
+          showAlert("error", "Vui lòng nhập Mật khẩu đã nhận qua Gmail.");
+          loginPassword.focus();
+          return;
+        }
+
+        setButtonLoading(btnLookup, true, "Xem Kết Quả", "Đang tra cứu...");
+        try {
+          const token = await sha256Hex(khoi + "|" + sbd + "|" + dobNorm + "|" + password);
+
+          if (IS_DEMO_MODE) {
+            await new Promise(function (r) { setTimeout(r, 320); });
+            const demoRecord = DEMO_PUBLIC_LOOKUP[token];
+            if (!demoRecord) {
+              showAlert(
+                "error",
+                "Thông tin Khối, SBD, Ngày sinh hoặc Mật khẩu chưa đúng (hoặc em chưa kích hoạt lấy mật khẩu lần đầu)."
+              );
+              return;
+            }
+            renderResult(demoRecord);
+            return;
+          }
+
+          const baseUrl = APP_CONFIG.FIREBASE_DB_URL.replace(/\/+$/, "");
+          const res = await fetch(baseUrl + "/public_lookup/" + token + ".json", {
+            method: "GET",
+            cache: "no-store"
+          });
+          if (!res.ok) {
+            throw new Error("Không thể kết nối máy chủ Firebase (HTTP " + res.status + ").");
+          }
+          const data = await res.json();
+          if (!data) {
+            showAlert(
+              "error",
+              "Thông tin Khối, SBD, Ngày sinh hoặc Mật khẩu chưa chính xác. Nếu chưa có mật khẩu, hãy bấm 'Kích hoạt lần đầu hoặc Quên mật khẩu?' bên dưới."
+            );
+            return;
+          }
+          renderResult(data);
+        } catch (err) {
+          showAlert("error", "Lỗi tra cứu: " + err.message);
+        } finally {
+          setButtonLoading(btnLookup, false, "Xem Kết Quả", "Đang tra cứu...");
+        }
+      });
+
+      // XỬ LÝ YÊU CẦU GỬI MẬT KHẨU NGẪU NHIÊN VỀ GMAIL
+      activateForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        clearAlert();
+
+        const khoi = actKhoi.value;
+        const sbd = actSbd.value.trim();
+        const dobNorm = normalizeDate(actDob.value);
+        const gmail = actGmail.value.trim().toLowerCase();
+
+        if (!sbd) {
+          showAlert("error", "Vui lòng nhập Số báo danh (SBD).");
+          actSbd.focus();
+          return;
+        }
+        if (!dobNorm) {
+          showAlert("error", "Ngày sinh phải có định dạng DD/MM/YYYY (ví dụ: 22/12/2011).");
+          actDob.focus();
+          return;
+        }
+        if (!/^[^\s@]+@gmail\.com$/i.test(gmail)) {
+          showAlert("error", "Vui lòng nhập đúng địa chỉ Gmail có đuôi @gmail.com.");
+          actGmail.focus();
+          return;
+        }
+
+        setButtonLoading(btnSendPassword, true, "Gửi Mật Khẩu Về Gmail", "Đang xác thực & gửi Gmail...");
+        try {
+          if (IS_DEMO_MODE) {
+            await new Promise(function (r) { setTimeout(r, 450); });
+            const key = khoi + "|" + sbd;
+            const student = DEMO_STUDENTS[key];
+            if (!student) {
+              showAlert("error", "Không tìm thấy SBD " + sbd + " trong " + formatKhoiLabel(khoi) + " (chọn 1 học sinh mẫu bên dưới để thử).");
+              return;
+            }
+            if (normalizeDate(student.ngaySinh) !== dobNorm) {
+              showAlert("error", "Ngày sinh không khớp với hồ sơ (" + student.ngaySinh + ").");
+              return;
+            }
+            if (student.gmail && student.gmail !== gmail) {
+              showAlert("error", "SBD này đã được kích hoạt bằng Gmail " + maskEmail(student.gmail) + ".");
+              return;
+            }
+
+            const newPw = generateRandomPassword(6);
+            const newToken = await sha256Hex(khoi + "|" + sbd + "|" + dobNorm + "|" + newPw);
+            if (student.lookupToken && DEMO_PUBLIC_LOOKUP[student.lookupToken]) {
+              delete DEMO_PUBLIC_LOOKUP[student.lookupToken];
+            }
+            student.gmail = gmail;
+            student.lookupToken = newToken;
+            DEMO_PUBLIC_LOOKUP[newToken] = {
+              khoi: student.khoi,
+              sbd: student.sbd,
+              hoTen: student.hoTen,
+              lop: student.lop,
+              ngaySinh: student.ngaySinh,
+              maHS: student.maHS,
+              diem: student.diem
+            };
+
+            lastDemoIssued = { khoi: khoi, sbd: sbd, dob: dobNorm, password: newPw };
+            document.getElementById("modalToEmail").textContent = gmail;
+            document.getElementById("modalStudentName").textContent = student.hoTen;
+            document.getElementById("modalStudentMeta").textContent = student.lop + " - SBD " + student.sbd;
+            document.getElementById("modalPasswordCode").textContent = newPw;
+            demoMailModal.classList.remove("hidden");
+            showAlert("success", "Đã tạo mật khẩu ngẫu nhiên và gửi mô phỏng tới " + maskEmail(gmail) + ".");
+            return;
+          }
+
+          const res = await fetch(APP_CONFIG.MAIL_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "requestPassword",
+              khoi: khoi,
+              sbd: sbd,
+              ngaySinh: dobNorm,
+              gmail: gmail
+            })
+          });
+          const result = await res.json();
+          if (!result || !result.ok) {
+            showAlert("error", (result && result.message) || "Không thể gửi mật khẩu. Vui lòng thử lại.");
+            return;
+          }
+
+          loginKhoi.value = khoi;
+          loginSbd.value = sbd;
+          loginDob.value = dobNorm;
+          switchView(viewLogin);
+          showAlert("success", result.message);
+        } catch (err) {
+          showAlert("error", "Không thể kết nối dịch vụ gửi Gmail: " + err.message);
+        } finally {
+          setButtonLoading(btnSendPassword, false, "Gửi Mật Khẩu Về Gmail", "Đang xác thực & gửi Gmail...");
+        }
+      });
+
+      // Modal Demo handlers
+      document.getElementById("btnCloseModal").addEventListener("click", function () {
+        demoMailModal.classList.add("hidden");
+      });
+
+      document.getElementById("btnAutoFillLogin").addEventListener("click", function () {
+        demoMailModal.classList.add("hidden");
+        if (lastDemoIssued) {
+          loginKhoi.value = lastDemoIssued.khoi;
+          loginSbd.value = lastDemoIssued.sbd;
+          loginDob.value = lastDemoIssued.dob;
+          loginPassword.value = lastDemoIssued.password;
+          switchView(viewLogin);
+          showAlert("success", "Đã điền sẵn thông tin & mật khẩu mới. Bấm 'Xem Kết Quả' để kiểm tra!");
+        }
+      });
+
+      // Khởi tạo thanh hỗ trợ Demo nếu chưa cấu hình Firebase thật
+      if (IS_DEMO_MODE) {
+        demoHelper.classList.remove("hidden");
+        Object.values(DEMO_STUDENTS).forEach(function (st) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "demo-chip";
+          btn.textContent = st.sbd + " • " + st.hoTen + " (" + st.lop + ")";
+          btn.addEventListener("click", function () {
+            actKhoi.value = st.khoi;
+            actSbd.value = st.sbd;
+            actDob.value = st.ngaySinh;
+            actGmail.value = "hocsinh." + st.sbd + "@gmail.com";
+            loginKhoi.value = st.khoi;
+            loginSbd.value = st.sbd;
+            loginDob.value = st.ngaySinh;
+            switchView(viewActivate);
+            showAlert("success", "Đã điền sẵn hồ sơ " + st.hoTen + ". Bấm 'Gửi Mật Khẩu Về Gmail' để nhận mật khẩu ngẫu nhiên!");
+          });
+          demoChips.appendChild(btn);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
